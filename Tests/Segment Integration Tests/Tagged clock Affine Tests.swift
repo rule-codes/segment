@@ -7,7 +7,7 @@
     private final class LocalDomain { var state = 0 }
     private struct NoncopyableDomain: ~Copyable {}
 
-    private func checkDomain<Domain: ~Copyable & ~Escapable>(_ domain: Domain.Type) throws {
+    private func checkDomain<Domain: ~Copyable & ~Escapable>(_ domain: Domain.Type) throws(Time.Instant.Error) {
         let relation = Time.Coordinate.temporal.tagged(domain)
         let start = Clock.Instant<Domain>(offset: .seconds(-3))
         let result: Clock.Instant<Domain> = try relation.translated(start, by: .seconds(3))

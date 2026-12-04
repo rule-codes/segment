@@ -67,7 +67,7 @@ extension `Segment Tests` {
         @Test
         func `Mapping propagates its concrete error and stops at the first failure`() {
             var visited: [Int] = []
-            do {
+            do throws(Failure) {
                 _ = try Segment(from: 3, to: 8).map { value throws(Failure) -> Int in
                     visited.append(value)
                     throw .rejected
@@ -83,7 +83,7 @@ extension `Segment Tests` {
         @Test
         func `Mapping propagates failure from the second endpoint`() {
             var visited: [Int] = []
-            do {
+            do throws(Failure) {
                 _ = try Segment(from: 3, to: 8).map { value throws(Failure) -> Int in
                     visited.append(value)
                     if value == 8 { throw .rejected }

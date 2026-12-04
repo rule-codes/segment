@@ -51,7 +51,7 @@
                     translating: { point, offset in point + offset },
                     displacement: { _, _ throws(Failure) in throw .rejected }
                 )
-                do {
+                do throws(Failure) {
                     _ = try Segment(from: 1, to: 2).displacement(using: affine)
                     Issue.record("Expected displacement failure")
                 } catch {
@@ -70,7 +70,7 @@
                     displacement: { start, end in end - start }
                 )
                 let edge = Segment(from: 1, to: 2)
-                do {
+                do throws(Failure) {
                     _ = try edge.translated(by: 3, using: affine)
                     Issue.record("Expected translation failure")
                 } catch {

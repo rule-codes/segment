@@ -29,30 +29,20 @@ let package = Package(
     ],
     targets: [
         .testTarget(
-            name: "Segment Temporal Integration Tests",
+            name: "Segment Integration Tests",
             dependencies: [
                 .target(name: "Segment"),
+                .product(name: "Affine", package: "affine"),
                 .product(name: "Clock", package: "clock"),
-                .product(name: "Time", package: "time"),
-                .product(name: "Affine", package: "affine"),
-                .product(name: "Tagged", package: "tagged"),
-                .product(name: "Coordinate", package: "coordinate"),
-            ],
-            path: "Tests/Segment Temporal Integration Tests"
-        ),
-        .testTarget(
-            name: "Segment Affine Tests",
-            dependencies: [
-                .target(name: "Segment"),
-                .product(name: "Affine", package: "affine"),
-                .product(name: "Point", package: "point"),
                 .product(name: "Coordinate", package: "coordinate"),
                 .product(name: "Displacement", package: "displacement"),
+                .product(name: "Point", package: "point"),
+                .product(name: "Tagged", package: "tagged"),
+                .product(name: "Time", package: "time"),
                 .product(name: "Translation", package: "translation"),
                 .product(name: "Vector", package: "vector"),
-                .product(name: "Tagged", package: "tagged"),
             ],
-            path: "Tests/Segment Affine Tests"
+            path: "Tests/Segment Integration Tests"
         ),
         .target(name: "Segment", dependencies: [.product(name: "Affine", package: "affine")]),
         .testTarget(
