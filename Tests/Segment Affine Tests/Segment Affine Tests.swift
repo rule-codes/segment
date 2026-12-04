@@ -49,7 +49,7 @@
             func `Displacement preserves the concrete affine failure`() {
                 let affine = Affine<Int, Int, Failure>(
                     translating: { point, offset in point + offset },
-                    displacement: { (_, _) throws(Failure) in throw .rejected }
+                    displacement: { _, _ throws(Failure) in throw .rejected }
                 )
                 do {
                     _ = try Segment(from: 1, to: 2).displacement(using: affine)
@@ -63,7 +63,7 @@
             @Test
             func `Failed translation leaves the original segment unchanged`() {
                 let affine = Affine<Int, Int, Failure>(
-                    translating: { (point, offset) throws(Failure) in
+                    translating: { point, offset throws(Failure) in
                         if point == 2 { throw .rejected }
                         return point + offset
                     },

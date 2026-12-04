@@ -4,8 +4,6 @@
     import Tagged
     import Testing
     import Time
-    import Time
-
     private final class LocalDomain { var state = 0 }
     private struct NoncopyableDomain: ~Copyable {}
 
