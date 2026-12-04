@@ -50,12 +50,10 @@ func verify() throws {
     for fixture in invalid {
         let source = try String(contentsOf: fixture, encoding: .utf8)
         let prefix = "// expected-error: "
-        guard let firstLine = source.split(separator: "\n").first,
-            firstLine.hasPrefix(prefix)
-        else {
+        guard let line = source.split(separator: "\n").first(where: { $0.hasPrefix(prefix) }) else {
             throw VerificationFailure(description: "Missing diagnostic expectation: \(fixture.path)")
         }
-        let expected = String(firstLine.dropFirst(prefix.count))
+        let expected = String(line.dropFirst(prefix.count))
         let result = try typecheck(fixture)
         guard result.status != 0, result.diagnostics.contains(expected) else {
             throw VerificationFailure(description: "Unexpected result for \(fixture.lastPathComponent):\n\(result.diagnostics)")
