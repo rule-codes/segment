@@ -9,7 +9,7 @@ let package = Package(
         .trait(name: "Affine", description: "Affine integration")
     ],
     dependencies: [
-        .package(url: "https://github.com/rule-codes/diagnostic", branch: "main"),
+        .package(url: "https://github.com/rule-codes/compiler", branch: "main"),
         .package(url: "https://github.com/rule-codes/time", branch: "main", traits: [.trait(name: "Affine", condition: .when(traits: ["Affine"]))]),
         .package(url: "https://github.com/rule-codes/clock", branch: "main"),
         .package(url: "https://github.com/rule-codes/vector", branch: "main"),
@@ -42,7 +42,7 @@ let package = Package(
                 .product(name: "Time", package: "time"),
                 .product(name: "Translation", package: "translation"),
                 .product(name: "Vector", package: "vector"),
-                .product(name: "Diagnostic Test Support", package: "diagnostic"),
+                .product(name: "Compiler Test Support", package: "compiler"),
             ],
             path: "Tests/Segment Integration Tests"
         ),

@@ -1,6 +1,6 @@
 #if Affine
     #if os(macOS)
-        import Diagnostic_Test_Support
+        import Compiler_Test_Support
         import Foundation
         import Testing
 
