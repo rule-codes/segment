@@ -49,7 +49,7 @@ extension Segment {
             by displacement: Displacement,
             using affine: Affine<Point, Displacement, Failure>
         ) throws(Failure) -> Self {
-            try map { (point) throws(Failure) in
+            try map { point throws(Failure) in
                 try affine.translated(point, by: displacement)
             }
         }

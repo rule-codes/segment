@@ -3,7 +3,6 @@
     import Affine
     import Testing
     import Time
-
     @Test(arguments: [Int128(-1_000_000_000_000_000_000), 1, Int128.max])
     func `Deadlines use explicit affine construction`(attoseconds: Int128) throws {
         let relation = Time.Coordinate.temporal.tagged(Clock.Continuous.self)

@@ -4,7 +4,7 @@ private struct VerificationFailure: Swift.Error, CustomStringConvertible {
     let description: String
 }
 
-func verify() throws {
+private func verify() throws(VerificationFailure) {
     guard CommandLine.arguments.count == 2 else {
         throw VerificationFailure(description: "Pass the atoms workspace Build/Products/Debug directory")
     }
@@ -12,9 +12,13 @@ func verify() throws {
     let fixtures = URL(fileURLWithPath: #filePath).deletingLastPathComponent()
     let scratch = FileManager.default.temporaryDirectory
         .appendingPathComponent("temporal-ownership-typecheck-\(UUID().uuidString)")
-    try FileManager.default.createDirectory(at: scratch, withIntermediateDirectories: true)
+    do {
+        try FileManager.default.createDirectory(at: scratch, withIntermediateDirectories: true)
+    } catch {
+        throw VerificationFailure(description: "Cannot create \(scratch.path): \(error)")
+    }
 
-    func typecheck(_ fixture: URL) throws -> (status: Int32, diagnostics: String) {
+    func typecheck(_ fixture: URL) throws(VerificationFailure) -> (status: Int32, diagnostics: String) {
         let process = Process()
         process.executableURL = URL(fileURLWithPath: "/usr/bin/xcrun")
         process.arguments = [
@@ -29,7 +33,11 @@ func verify() throws {
         let pipe = Pipe()
         process.standardOutput = pipe
         process.standardError = pipe
-        try process.run()
+        do {
+            try process.run()
+        } catch {
+            throw VerificationFailure(description: "Cannot start swiftc for \(fixture.lastPathComponent): \(error)")
+        }
         let output = pipe.fileHandleForReading.readDataToEndOfFile()
         process.waitUntilExit()
         return (process.terminationStatus, String(decoding: output, as: UTF8.self))
@@ -39,16 +47,24 @@ func verify() throws {
     guard valid.status == 0 else {
         throw VerificationFailure(description: "Valid client failed:\n\(valid.diagnostics)")
     }
-    let invalid = try FileManager.default.contentsOfDirectory(
-        at: fixtures,
-        includingPropertiesForKeys: nil
-    ).filter { $0.lastPathComponent.hasPrefix("Invalid") && $0.pathExtension == "swift" }
+    let contents: [URL]
+    do {
+        contents = try FileManager.default.contentsOfDirectory(at: fixtures, includingPropertiesForKeys: nil)
+    } catch {
+        throw VerificationFailure(description: "Cannot list \(fixtures.path): \(error)")
+    }
+    let invalid = contents.filter { $0.lastPathComponent.hasPrefix("Invalid") && $0.pathExtension == "swift" }
         .sorted { $0.lastPathComponent < $1.lastPathComponent }
     guard !invalid.isEmpty else {
         throw VerificationFailure(description: "No negative compiler fixtures were found")
     }
     for fixture in invalid {
-        let source = try String(contentsOf: fixture, encoding: .utf8)
+        let source: String
+        do {
+            source = try String(contentsOf: fixture, encoding: .utf8)
+        } catch {
+            throw VerificationFailure(description: "Cannot read \(fixture.path): \(error)")
+        }
         let prefix = "// expected-error: "
         guard let line = source.split(separator: "\n").first(where: { $0.hasPrefix(prefix) }) else {
             throw VerificationFailure(description: "Missing diagnostic expectation: \(fixture.path)")
@@ -62,7 +78,7 @@ func verify() throws {
     print("Temporal ownership boundary: valid client accepted; \(invalid.count) invalid programs rejected.")
 }
 
-do {
+do throws(VerificationFailure) {
     try verify()
 } catch {
     FileHandle.standardError.write(Data("\(error)\n".utf8))
