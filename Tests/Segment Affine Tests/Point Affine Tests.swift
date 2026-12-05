@@ -21,8 +21,8 @@
                 let point = Point(coordinates: Vector<2, Int>([5, 7]))
                 let first = Point(coordinates: Vector<2, Int>([0, 0]))
                 let second = Point(coordinates: Vector<2, Int>([-5, 2]))
-                let a = first.coordinateSystem(using: Point<2, Int>.cartesian)
-                let b = second.coordinateSystem(using: Point<2, Int>.cartesian)
+                let a = Coordinate<2, Int>.System(origin: first, using: Point<2, Int>.cartesian)
+                let b = Coordinate<2, Int>.System(origin: second, using: Point<2, Int>.cartesian)
                 #expect(a.coordinates(of: point).components == Vector([5, 7]))
                 #expect(b.coordinates(of: point).components == Vector([10, 5]))
                 #expect(a.point(at: a.coordinates(of: point)) == point)
@@ -39,7 +39,7 @@
                 #expect(affine.translated(end, by: .zero - d) == start)
                 #expect(affine.translated(end, by: d) == affine.translated(start, by: d + d))
                 #expect(Set([start, start]).count == 1)
-                (0..<N).forEach { i in #expect(end[i] == i + 3) }
+                (0..<N).forEach { i in #expect(end[Ordinal(UInt(i))] == i + 3) }
             }
 
             @Test func `Cartesian relationships preserve affine laws in zero one two three and eight dimensions`() {

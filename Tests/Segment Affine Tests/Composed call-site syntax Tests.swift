@@ -16,7 +16,7 @@
     extension `Composed call-site syntax Tests` {
         @Suite struct `Natural construction preserves explicit domain composition` {
             @Test func `Tagged points have natural constructors without exposing unchecked storage`() {
-                let point: Tagged<Screen, Point<2, Double>> = .init(x: 100, y: 200)
+                let point: Tagged<Screen, Point<2, Double>> = .init(Point(x: 100, y: 200))
                 let underlying: Point<2, Double> = point.underlying
 
                 #expect(underlying.x == 100.0)
@@ -24,13 +24,13 @@
             }
 
             @Test func `Tagged coordinates retain their domain and component representation`() {
-                let coordinate: Tagged<Screen, Coordinate<2, Double>> = .init(x: 10, y: 20)
+                let coordinate: Tagged<Screen, Coordinate<2, Double>> = .init(Coordinate(x: 10, y: 20))
 
                 #expect(coordinate.underlying == Coordinate(x: 10.0, y: 20.0))
             }
 
             @Test func `Tagged displacements retain their domain and displacement labels`() {
-                let displacement: Tagged<Screen, Displacement<2, Double>> = .init(dx: 3, dy: -2)
+                let displacement: Tagged<Screen, Displacement<2, Double>> = .init(Displacement(dx: 3, dy: -2))
 
                 #expect(displacement.underlying == Displacement(dx: 3.0, dy: -2.0))
             }
@@ -59,7 +59,7 @@
             @Test func `A caller supplies the reference for a coordinate system`() {
                 let reference = Point(x: 100, y: 200)
                 let point = Point(x: 105, y: 207)
-                let system = reference.coordinateSystem(using: Point<2, Int>.cartesian)
+                let system = Coordinate<2, Int>.System(origin: reference, using: Point<2, Int>.cartesian)
 
                 let coordinates = system.coordinates(of: point)
                 let recovered = system.point(at: Coordinate(x: 5, y: 7))
@@ -69,7 +69,7 @@
             }
 
             @Test func `Tagged point operations reuse the displacement without retagging it`() {
-                let start: Tagged<Screen, Point<2, Double>> = .init(x: 100, y: 200)
+                let start: Tagged<Screen, Point<2, Double>> = .init(Point(x: 100, y: 200))
                 let space = Point<2, Double>.cartesian.tagged(Screen.self)
 
                 let end = space.translated(start, by: .init(dx: 5, dy: 7))
@@ -84,12 +84,12 @@
     private struct LocalDomain: ~Copyable {}
 
     @Test func `Tagged constructors preserve noncopyable phantom domains in every named dimension`() {
-        let point: Tagged<LocalDomain, Point<1, Int>> = .init(x: 1)
-        let coordinate: Tagged<LocalDomain, Coordinate<1, Int>> = .init(x: 2)
-        let displacement: Tagged<LocalDomain, Displacement<1, Int>> = .init(dx: 3)
-        let point3: Tagged<LocalDomain, Point<3, Int>> = .init(x: 1, y: 2, z: 3)
-        let coordinate3: Tagged<LocalDomain, Coordinate<3, Int>> = .init(x: 4, y: 5, z: 6)
-        let displacement3: Tagged<LocalDomain, Displacement<3, Int>> = .init(dx: 7, dy: 8, dz: 9)
+        let point: Tagged<LocalDomain, Point<1, Int>> = .init(Point(x: 1))
+        let coordinate: Tagged<LocalDomain, Coordinate<1, Int>> = .init(Coordinate(x: 2))
+        let displacement: Tagged<LocalDomain, Displacement<1, Int>> = .init(Displacement(dx: 3))
+        let point3: Tagged<LocalDomain, Point<3, Int>> = .init(Point(x: 1, y: 2, z: 3))
+        let coordinate3: Tagged<LocalDomain, Coordinate<3, Int>> = .init(Coordinate(x: 4, y: 5, z: 6))
+        let displacement3: Tagged<LocalDomain, Displacement<3, Int>> = .init(Displacement(dx: 7, dy: 8, dz: 9))
 
         #expect(point.underlying.x == 1)
         #expect(coordinate.underlying.x == 2)
