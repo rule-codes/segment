@@ -14,7 +14,7 @@ let package = Package(
         .package(url: "https://github.com/rule-codes/clock", branch: "main"),
         .package(url: "https://github.com/rule-codes/vector", branch: "main"),
         .package(url: "https://github.com/rule-codes/translation", branch: "main", traits: [.trait(name: "Affine", condition: .when(traits: ["Affine"]))]),
-        .package(url: "https://github.com/rule-codes/displacement", branch: "main", traits: [.trait(name: "Tagged", condition: .when(traits: ["Affine"]))]),
+        .package(url: "https://github.com/rule-codes/displacement", branch: "main"),
         .package(url: "https://github.com/rule-codes/coordinate", branch: "main", traits: [.trait(name: "Tagged", condition: .when(traits: ["Affine"]))]),
         .package(
             url: "https://github.com/rule-codes/affine",
