@@ -1,6 +1,6 @@
 # segment
 
-Use this package when you need a directed pair of endpoints, such as an edge from one point to another, a journey from one station to the next, or a span from one instant to a later one. The endpoints can be any type, with no arithmetic or coordinates required. Start from `Segment<Point>`. With the `Affine` trait, a segment measures and moves itself through an `Affine<Point, Displacement, Failure>` that you choose, so the same endpoints can be read under different spaces or domain tags. For an unbounded line or a half-line from an origin, use swift-line or swift-ray. For a range of ordered positions with open or closed bounds, use swift-interval.
+Use this package when you need a directed pair of endpoints, such as an edge from one point to another, a journey from one station to the next, or a span from one instant to a later one. The endpoints can be any type, with no arithmetic or coordinates required. Start from `Segment<Point>`. With the `Affine` trait, a segment measures and moves itself through an `Affine<Point, Displacement, Failure>` that you choose, so the same endpoints can be read under different spaces or domain tags. For an unbounded line or a half-line from an origin, use line or ray. For a range of ordered positions with open or closed bounds, use interval.
 
 ## Laws
 
