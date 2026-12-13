@@ -35,14 +35,18 @@
                 let run = try Compiler.run(arguments + [fixture.path])
                 #expect(run.succeeded, "Valid client \(fixture.lastPathComponent) failed:\n\(run.output)")
             }
+            let diagnostics = [
+                "InvalidClockCoordinateInstant.swift": "requires that",
+                "InvalidGenericCoordinateInstant.swift": "requires that",
+                "InvalidMixedDomainAffine.swift": "cannot convert value of type",
+                "InvalidTemporalCoordinateInstant.swift": "requires that",
+                "InvalidTimeInstantProtocol.swift": "requires that",
+            ]
             for fixture in invalid {
-                let prefix = "// expected-error: "
-                let source = try String(contentsOf: fixture, encoding: .utf8)
-                let line = try #require(
-                    source.split(separator: "\n").first { $0.hasPrefix(prefix) },
+                let expected = try #require(
+                    diagnostics[fixture.lastPathComponent],
                     "Missing diagnostic expectation: \(fixture.lastPathComponent)"
                 )
-                let expected = String(line.dropFirst(prefix.count))
                 let run = try Compiler.run(arguments + [fixture.path])
                 #expect(run.rejected, "\(fixture.lastPathComponent) unexpectedly typechecked")
                 #expect(run.resolved, "\(fixture.lastPathComponent):\n\(run.output)")
