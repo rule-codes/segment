@@ -6,7 +6,7 @@
 
         private final class CompilerBoundaryBundle: NSObject {}
 
-        @Test
+        @Test(.timeLimit(.minutes(1)))
         func `Importing temporal composition does not grant instant protocol conformances`() throws {
             let fixtures = URL(fileURLWithPath: #filePath).deletingLastPathComponent()
                 .deletingLastPathComponent()
