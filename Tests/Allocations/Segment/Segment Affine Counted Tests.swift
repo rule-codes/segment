@@ -12,7 +12,11 @@
                 displacement: { start, end in end - start }
             )
             Self.record("Segment.displacement(using:)", expected: 0) {
-                Benchmark.consume((try? Segment(from: 1, to: 4).displacement(using: affine)) ?? 0)
+                do throws(CancellationError) {
+                    Benchmark.consume(try Segment(from: 1, to: 4).displacement(using: affine))
+                } catch {
+                    Issue.record(error)
+                }
             }
         }
 
@@ -23,9 +27,11 @@
                 displacement: { start, end in end - start }
             )
             Self.record("Segment.translated(by:using:)", expected: 0) {
-                Benchmark.consume(
-                    (try? Segment(from: 1, to: 4).translated(by: 2, using: affine)) ?? Segment(from: 0, to: 0)
-                )
+                do throws(CancellationError) {
+                    Benchmark.consume(try Segment(from: 1, to: 4).translated(by: 2, using: affine))
+                } catch {
+                    Issue.record(error)
+                }
             }
         }
     }
