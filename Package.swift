@@ -6,13 +6,16 @@ let package = Package(
     platforms: [.macOS(.v27), .iOS(.v27), .tvOS(.v27), .watchOS(.v27), .visionOS(.v27)],
     products: [.library(name: "Segment", targets: ["Segment"])],
     traits: [
-        .trait(name: "Affine", description: "Affine integration")
+        .trait(name: "Affine", description: "Affine integration"),
+        .trait(name: "Point", description: "Segments of points in space"),
     ],
     dependencies: [
         .package(url: "https://github.com/rule-codes/compiler", branch: "main"),
         .package(url: "https://github.com/rule-codes/time", branch: "main", traits: [.trait(name: "Affine", condition: .when(traits: ["Affine"]))]),
         .package(url: "https://github.com/rule-codes/clock", branch: "main"),
         .package(url: "https://github.com/rule-codes/vector", branch: "main"),
+        .package(url: "https://github.com/rule-codes/line", branch: "main", traits: [.trait(name: "Point", condition: .when(traits: ["Point"]))]),
+        .package(url: "https://github.com/rule-codes/magnitude", branch: "main"),
         .package(url: "https://github.com/rule-codes/translation", branch: "main", traits: [.trait(name: "Affine", condition: .when(traits: ["Affine"]))]),
         .package(url: "https://github.com/rule-codes/displacement", branch: "main"),
         .package(url: "https://github.com/rule-codes/coordinate", branch: "main", traits: [.trait(name: "Tagged", condition: .when(traits: ["Affine"]))]),
@@ -46,13 +49,24 @@ let package = Package(
             ],
             path: "Tests/Segment Integration Tests"
         ),
-        .target(name: "Segment", dependencies: [.product(name: "Affine", package: "affine")]),
+        .target(
+            name: "Segment",
+            dependencies: [
+                .product(name: "Affine", package: "affine"),
+                .product(name: "Line", package: "line", condition: .when(traits: ["Point"])),
+                .product(name: "Magnitude", package: "magnitude", condition: .when(traits: ["Point"])),
+                .product(name: "Point", package: "point", condition: .when(traits: ["Point"])),
+                .product(name: "Vector", package: "vector", condition: .when(traits: ["Point"])),
+            ]
+        ),
         .testTarget(
             name: "Segment Tests",
             dependencies: [
                 .target(name: "Segment"),
                 .product(name: "Point", package: "point"),
                 .product(name: "Tagged", package: "tagged"),
+                .product(name: "Magnitude", package: "magnitude", condition: .when(traits: ["Point"])),
+                .product(name: "Vector", package: "vector", condition: .when(traits: ["Point"])),
             ]
         ),
     ],
