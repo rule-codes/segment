@@ -2,6 +2,7 @@ public struct Segment<Point> {
     public var start: Point
     public var end: Point
 
+    @inlinable
     public init(start: Point, end: Point) {
         self.start = start
         self.end = end
@@ -10,8 +11,10 @@ public struct Segment<Point> {
 
 extension Segment {
 
+    @inlinable
     public var reversed: Self { Self(start: end, end: start) }
 
+    @inlinable
     public func map<Result, Failure: Swift::Error>(
         _ transform: (Point) throws(Failure) -> Result
     ) throws(Failure) -> Segment<Result> {
@@ -29,6 +32,7 @@ extension Segment: Sendable where Point: Sendable {}
 #endif
 
 extension Segment {
+    @inlinable
     public init(from start: Point, to end: Point) {
         self.init(start: start, end: end)
     }
@@ -39,12 +43,14 @@ extension Segment {
 
     extension Segment {
 
+        @inlinable
         public func displacement<Displacement, Failure: Swift::Error>(
             using affine: Affine<Point, Displacement, Failure>
         ) throws(Failure) -> Displacement {
             try affine.displacement(from: start, to: end)
         }
 
+        @inlinable
         public func translated<Displacement, Failure: Swift::Error>(
             by displacement: Displacement,
             using affine: Affine<Point, Displacement, Failure>
@@ -57,12 +63,13 @@ extension Segment {
 #endif
 
 #if Point
-    import Line
+    public import Line
     public import Magnitude
     public import Point
-    import Vector
+    public import Vector
 
     extension Segment {
+        @inlinable
         public func nearest<let N: Int, Scalar: FloatingPoint>(to other: Point) -> Point
         where Point == Point::Point<N, Scalar> {
             let along = end.coordinates - start.coordinates
@@ -74,11 +81,13 @@ extension Segment {
             return Point::Point(coordinates: start.coordinates + along.scaled(by: share))
         }
 
+        @inlinable
         public func distance<let N: Int, Scalar: FloatingPoint>(to other: Point) -> Scalar
         where Point == Point::Point<N, Scalar> {
             (other.coordinates - nearest(to: other).coordinates).length
         }
 
+        @inlinable
         public func approach<let N: Int, Scalar: FloatingPoint & Magnitude.Scalar>(
             to other: Self,
             within tolerance: Magnitude<Scalar>
@@ -106,7 +115,8 @@ extension Segment {
             }
         }
 
-        private func line<let N: Int, Scalar: FloatingPoint & Magnitude.Scalar>(
+        @inlinable
+        func line<let N: Int, Scalar: FloatingPoint & Magnitude.Scalar>(
             longerThan tolerance: Magnitude<Scalar>
         ) -> Line<Point, Vector<N, Scalar>>? where Point == Point::Point<N, Scalar> {
             let along = end.coordinates - start.coordinates
@@ -118,7 +128,8 @@ extension Segment {
             }
         }
 
-        private func closest<let N: Int, Scalar: FloatingPoint>(to other: Self) -> (Point, Point)
+        @inlinable
+        func closest<let N: Int, Scalar: FloatingPoint>(to other: Self) -> (Point, Point)
         where Point == Point::Point<N, Scalar> {
             var best = (start, other.nearest(to: start))
             var least: Scalar = (best.0.coordinates - best.1.coordinates).length
@@ -129,7 +140,8 @@ extension Segment {
             return best
         }
 
-        private func stretch<let N: Int, Scalar: FloatingPoint & Magnitude.Scalar>(
+        @inlinable
+        func stretch<let N: Int, Scalar: FloatingPoint & Magnitude.Scalar>(
             with other: Self,
             longerThan tolerance: Magnitude<Scalar>
         ) -> Self? where Point == Point::Point<N, Scalar> {
