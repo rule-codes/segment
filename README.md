@@ -18,6 +18,7 @@ Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence),
 ## Traits
 
 - `Affine`
+- `Point`
 
 ## Platforms
 
@@ -32,3 +33,4 @@ Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence),
 ### Segment
 
 - `Segment` (struct)
+- `Segment.Approach` (enum)
