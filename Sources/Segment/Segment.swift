@@ -72,19 +72,19 @@ extension Segment {
         @inlinable
         public func nearest<let N: Int, Scalar: FloatingPoint>(to other: Point) -> Point
         where Point == Point::Point<N, Scalar> {
-            let along = end.coordinates - start.coordinates
-            let square = along.dot(along)
+            let along = Self.vector(from: start, to: end)
+            let square = offset(of: end, along: along)
             guard square > .zero else { return start }
-            let share = (other.coordinates - start.coordinates).dot(along) / square
+            let share = offset(of: other, along: along) / square
             guard share > .zero else { return start }
             guard share < 1 else { return end }
-            return Point::Point(coordinates: start.coordinates + along.scaled(by: share))
+            return moved(along, by: share)
         }
 
         @inlinable
         public func distance<let N: Int, Scalar: FloatingPoint>(to other: Point) -> Scalar
         where Point == Point::Point<N, Scalar> {
-            (other.coordinates - nearest(to: other).coordinates).length
+            Self.vector(from: nearest(to: other), to: other).length
         }
 
         @inlinable
@@ -119,7 +119,7 @@ extension Segment {
         func line<let N: Int, Scalar: FloatingPoint & Magnitude.Scalar>(
             longerThan tolerance: Magnitude<Scalar>
         ) -> Line<Point, Vector<N, Scalar>>? where Point == Point::Point<N, Scalar> {
-            let along = end.coordinates - start.coordinates
+            let along = Self.vector(from: start, to: end)
             do throws(Line<Point, Vector<N, Scalar>>.Error) {
                 let line = try Line(point: start, direction: along)
                 return along.length > tolerance.value ? line : nil
@@ -132,9 +132,9 @@ extension Segment {
         func closest<let N: Int, Scalar: FloatingPoint>(to other: Self) -> (Point, Point)
         where Point == Point::Point<N, Scalar> {
             var best = (start, other.nearest(to: start))
-            var least: Scalar = (best.0.coordinates - best.1.coordinates).length
+            var least: Scalar = Self.vector(from: best.1, to: best.0).length
             for pair in [(end, other.nearest(to: end)), (nearest(to: other.start), other.start), (nearest(to: other.end), other.end)] {
-                let distance = (pair.0.coordinates - pair.1.coordinates).length
+                let distance = Self.vector(from: pair.1, to: pair.0).length
                 if distance < least { (best, least) = (pair, distance) }
             }
             return best
@@ -145,17 +145,32 @@ extension Segment {
             with other: Self,
             longerThan tolerance: Magnitude<Scalar>
         ) -> Self? where Point == Point::Point<N, Scalar> {
-            let along = end.coordinates - start.coordinates
-            let square = along.dot(along)
-            let one = (other.start.coordinates - start.coordinates).dot(along) / square
-            let two = (other.end.coordinates - start.coordinates).dot(along) / square
+            let along = Self.vector(from: start, to: end)
+            let square = offset(of: end, along: along)
+            let one = offset(of: other.start, along: along) / square
+            let two = offset(of: other.end, along: along) / square
             let low = Swift.max(.zero, Swift.min(one, two))
             let high = Swift.min(1, Swift.max(one, two))
             guard (high - low) * along.length > tolerance.value else { return nil }
-            return Self(
-                start: Point::Point(coordinates: start.coordinates + along.scaled(by: low)),
-                end: Point::Point(coordinates: start.coordinates + along.scaled(by: high))
-            )
+            return Self(start: moved(along, by: low), end: moved(along, by: high))
+        }
+
+        @inlinable
+        static func vector<let N: Int, Scalar: FloatingPoint>(from start: Point, to end: Point) -> Vector<N, Scalar>
+        where Point == Point::Point<N, Scalar> {
+            end.coordinates - start.coordinates
+        }
+
+        @inlinable
+        func offset<let N: Int, Scalar: FloatingPoint>(of point: Point, along direction: Vector<N, Scalar>) -> Scalar
+        where Point == Point::Point<N, Scalar> {
+            Self.vector(from: start, to: point).dot(direction)
+        }
+
+        @inlinable
+        func moved<let N: Int, Scalar: FloatingPoint>(_ direction: Vector<N, Scalar>, by share: Scalar) -> Point
+        where Point == Point::Point<N, Scalar> {
+            Point::Point(coordinates: start.coordinates + direction.scaled(by: share))
         }
     }
 #endif

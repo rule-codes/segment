@@ -1,0 +1,37 @@
+[
+  {
+    "place": "Sources/Segment/Segment.swift approach call",
+    "digest": "680dc897853dea66-95c988cbb3a19d1d",
+    "claim": "safe",
+    "reason": "Scalar is a FloatingPoint type in this declaration, whose sums, differences, products and quotients round and never trap; the approach of two lines stops only where an integer scalar overflows.",
+    "writer": 9729
+  },
+  {
+    "place": "Sources/Segment/Segment.swift vector call",
+    "digest": "bf98d57d1a9d94cd-38f343db9ab9badb",
+    "claim": "safe",
+    "reason": "Scalar is a FloatingPoint type in this declaration, whose sums, differences, products and quotients round and never trap; the difference of two vectors stops only where an integer scalar overflows.",
+    "writer": 9729
+  },
+  {
+    "place": "Sources/Segment/Segment.swift offset call",
+    "digest": "491880c7b8f451af-2204185bebfcc0fe",
+    "claim": "safe",
+    "reason": "Scalar is a FloatingPoint type in this declaration, whose sums, differences, products and quotients round and never trap; the dot product of two vectors stops only where an integer scalar overflows.",
+    "writer": 9729
+  },
+  {
+    "place": "Sources/Segment/Segment.swift moved call",
+    "digest": "d43c77ac7fe6e87c-f3782cf8c65bd850",
+    "claim": "safe",
+    "reason": "Scalar is a FloatingPoint type in this declaration, whose sums, differences, products and quotients round and never trap; the sum of two vectors stops only where an integer scalar overflows.",
+    "writer": 9729
+  },
+  {
+    "place": "Sources/Segment/Segment.swift moved call",
+    "digest": "65c97448ab24befc-f3782cf8c65bd850",
+    "claim": "safe",
+    "reason": "Scalar is a FloatingPoint type in this declaration, whose sums, differences, products and quotients round and never trap; the scaled vector stops only where an integer scalar overflows.",
+    "writer": 9729
+  }
+]
