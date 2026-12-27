@@ -120,9 +120,9 @@ extension Segment {
             longerThan tolerance: Magnitude<Scalar>
         ) -> Line<Point, Vector<N, Scalar>>? where Point == Point::Point<N, Scalar> {
             let along = end.coordinates - start.coordinates
-            guard along.length > tolerance.value else { return nil }
             do throws(Line<Point, Vector<N, Scalar>>.Error) {
-                return try Line(point: start, direction: along)
+                let line = try Line(point: start, direction: along)
+                return along.length > tolerance.value ? line : nil
             } catch {
                 return nil
             }

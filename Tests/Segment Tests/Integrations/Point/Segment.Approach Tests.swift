@@ -136,5 +136,26 @@
             #expect(Self.gap(Self.piece((1, 1, 0), (1, 1, 0)).approach(to: Self.piece((1, 2, 0), (1, 2, 0)), within: 1e-9)) == 1)
             #expect(base.nearest(to: Place(x: -2, y: 1, z: 0)) == base.start)
         }
+
+        @Test func `The point of a segment nearest to its own end is that end, bit for bit`() {
+            let piece = Self.piece((0.7, 0, 0), (0.1, 0, 0))
+            #expect(piece.start.coordinates + (piece.end.coordinates - piece.start.coordinates) != piece.end.coordinates)
+            #expect(piece.nearest(to: piece.end) == piece.end)
+        }
+
+        @Test func `A segment as long as the tolerance has no direction`() {
+            let base = Self.piece((0, 0, 0), (4, 0, 0))
+            let short = Self.piece((1, 2, 0), (2, 2, 0))
+            #expect(short.approach(to: base, within: 1) == .nearest(short.start, Place(x: 1, y: 0, z: 0)))
+            #expect(short.approach(to: base, within: 0.5) == .parallel(short.start, Place(x: 1, y: 0, z: 0)))
+        }
+
+        @Test func `Segments on one line overlap only over more than the tolerance`() {
+            let base = Self.piece((0, 0, 0), (4, 0, 0))
+            let next = Self.piece((3, 0, 0), (7, 0, 0))
+            let between = Place(x: 3, y: 0, z: 0)
+            #expect(base.approach(to: next, within: 1) == .nearest(base.end, base.end))
+            #expect(base.approach(to: next, within: 0.5) == .overlapping(Piece(start: between, end: base.end)))
+        }
     }
 #endif
