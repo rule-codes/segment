@@ -36,7 +36,7 @@ let package = Package(
             name: "Segment Integration Tests",
             dependencies: [
                 .target(name: "Segment"),
-                .product(name: "Affine", package: "affine"),
+                .product(name: "Affine", package: "affine", condition: .when(traits: ["Affine"])),
                 .product(name: "Clock", package: "clock", condition: .when(traits: ["Affine"])),
                 .product(name: "Coordinate", package: "coordinate", condition: .when(traits: ["Affine"])),
                 .product(name: "Displacement", package: "displacement", condition: .when(traits: ["Affine"])),
@@ -52,7 +52,7 @@ let package = Package(
         .target(
             name: "Segment",
             dependencies: [
-                .product(name: "Affine", package: "affine"),
+                .product(name: "Affine", package: "affine", condition: .when(traits: ["Affine"])),
                 .product(name: "Line", package: "line", condition: .when(traits: ["Point"])),
                 .product(name: "Magnitude", package: "magnitude", condition: .when(traits: ["Point"])),
                 .product(name: "Point", package: "point", condition: .when(traits: ["Point"])),
