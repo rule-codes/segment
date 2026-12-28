@@ -1,40 +1,31 @@
 #if Point
     import Magnitude
     import Point
+    import Random
     import Segment
     import Testing
     import Vector
+
+    extension Random.Splitmix64 {
+        fileprivate mutating func arrow(within bound: Double) -> Vector<3, Double> {
+            Vector<3, Double>(InlineArray { _ in Double.random(in: -bound...bound, using: &self) })
+        }
+
+        fileprivate mutating func piece() -> Segment<Point::Point<3, Double>> {
+            Segment(start: Point::Point(coordinates: arrow(within: 5)), end: Point::Point(coordinates: arrow(within: 5)))
+        }
+    }
 
     @Suite struct `Segment.Approach Tests` {
         typealias Place = Point::Point<3, Double>
         typealias Arrow = Vector<3, Double>
         typealias Piece = Segment<Place>
 
-        struct Source: RandomNumberGenerator {
-            var state: UInt64
-
-            mutating func next() -> UInt64 {
-                state &+= 0x9E37_79B9_7F4A_7C15
-                var mixed = state
-                mixed = (mixed ^ (mixed >> 30)) &* 0xBF58_476D_1CE4_E5B9
-                mixed = (mixed ^ (mixed >> 27)) &* 0x94D0_49BB_1331_11EB
-                return mixed ^ (mixed >> 31)
-            }
-
-            mutating func arrow(within bound: Double) -> Arrow {
-                Arrow(InlineArray { _ in Double.random(in: -bound...bound, using: &self) })
-            }
-
-            mutating func piece() -> Piece {
-                Piece(start: Place(coordinates: arrow(within: 5)), end: Place(coordinates: arrow(within: 5)))
-            }
-        }
-
         struct Motion {
             let rows: (Arrow, Arrow, Arrow)
             let shift: Arrow
 
-            init(_ source: inout Source) throws {
+            init(_ source: inout Random.Splitmix64) throws {
                 let first = try source.arrow(within: 1).normalized
                 let second = try first.cross(source.arrow(within: 1)).normalized
                 rows = (first, second, first.cross(second))
@@ -77,7 +68,7 @@
     extension `Segment.Approach Tests` {
         @Test(arguments: seeds)
         func `No point of a segment is nearer than the nearest one`(seed: UInt64) {
-            var source = Source(state: seed)
+            var source = Random.Splitmix64(seed: seed)
             let piece = source.piece()
             let place = Place(coordinates: source.arrow(within: 8))
             let least: Double = piece.distance(to: place)
@@ -91,7 +82,7 @@
 
         @Test(arguments: seeds)
         func `The nearest points of two segments agree with a dense search and move with them`(seed: UInt64) throws {
-            var source = Source(state: seed)
+            var source = Random.Splitmix64(seed: seed)
             let (first, second) = (source.piece(), source.piece())
             let motion = try Motion(&source)
             let least = Self.gap(first.approach(to: second, within: 1e-9))
@@ -110,7 +101,7 @@
 
         @Test(arguments: seeds)
         func `Parallel segments and overlapping ones are told apart after a motion`(seed: UInt64) throws {
-            var source = Source(state: seed)
+            var source = Random.Splitmix64(seed: seed)
             let motion = try Motion(&source)
             let base = Self.piece((0, 0, 0), (4, 0, 0))
             let beside = Self.piece((1, 2, 0), (6, 2, 0))

@@ -30,6 +30,7 @@ let package = Package(
             traits: [.trait(name: "Tagged", condition: .when(traits: ["Affine"])), .trait(name: "Affine", condition: .when(traits: ["Affine"]))]
         ),
         .package(url: "https://github.com/rule-codes/tagged", branch: "main"),
+        .package(url: "https://github.com/rule-codes/random", branch: "main"),
     ],
     targets: [
         .testTarget(
@@ -67,6 +68,7 @@ let package = Package(
                 .product(name: "Tagged", package: "tagged"),
                 .product(name: "Magnitude", package: "magnitude", condition: .when(traits: ["Point"])),
                 .product(name: "Vector", package: "vector", condition: .when(traits: ["Point"])),
+                .product(name: "Random", package: "random", condition: .when(traits: ["Point"])),
             ]
         ),
     ],
