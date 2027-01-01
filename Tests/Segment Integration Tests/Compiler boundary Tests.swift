@@ -2,11 +2,12 @@
     #if os(macOS)
         import Compiler_Test_Support
         import Foundation
+        import Standard_Library_Extensions_Test_Support
         import Testing
 
         private final class CompilerBoundaryBundle: NSObject {}
 
-        @Test(.timeLimit(.minutes(1)))
+        @Test(.hang)
         func `Importing temporal composition does not grant instant protocol conformances`() throws {
             let fixtures = URL(fileURLWithPath: #filePath).deletingLastPathComponent()
                 .deletingLastPathComponent()

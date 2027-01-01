@@ -31,6 +31,7 @@ let package = Package(
         ),
         .package(url: "https://github.com/rule-codes/tagged", branch: "main"),
         .package(url: "https://github.com/rule-codes/random", branch: "main"),
+        .package(url: "https://github.com/rule-codes/standard-library-extensions", branch: "main"),
     ],
     targets: [
         .testTarget(
@@ -47,6 +48,7 @@ let package = Package(
                 .product(name: "Translation", package: "translation", condition: .when(traits: ["Affine"])),
                 .product(name: "Vector", package: "vector", condition: .when(traits: ["Affine"])),
                 .product(name: "Compiler Test Support", package: "compiler", condition: .when(traits: ["Affine"])),
+                .product(name: "Standard Library Extensions Test Support", package: "standard-library-extensions"),
             ],
             path: "Tests/Segment Integration Tests"
         ),
