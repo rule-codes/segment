@@ -48,7 +48,7 @@ let package = Package(
                 .product(name: "Translation", package: "translation", condition: .when(traits: ["Affine"])),
                 .product(name: "Vector", package: "vector", condition: .when(traits: ["Affine"])),
                 .product(name: "Compiler Test Support", package: "compiler", condition: .when(traits: ["Affine"])),
-                .product(name: "Standard Library Extensions Test Support", package: "standard-library-extensions"),
+                .product(name: "Standard Library Extensions Test Support", package: "standard-library-extensions", condition: .when(traits: ["Affine"])),
             ],
             path: "Tests/Segment Integration Tests"
         ),
